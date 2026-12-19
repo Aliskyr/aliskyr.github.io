@@ -5,17 +5,9 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { site, skills, about, projects, caseStudies, posts } from '../data/site';
+import { site, skills } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
-const menu = [
-  { id: 'about', label: 'About', desc: 'Who I am' },
-  { id: 'projects', label: 'Projects', desc: 'Tools I built' },
-  { id: 'case-studies', label: 'Case studies', desc: 'Real investigations' },
-  { id: 'blog', label: 'Blog', desc: 'Notes & guides' },
-  { id: 'contact', label: 'Contact', desc: 'Say hi' },
-];
-const pad = (n: number) => String(n).padStart(2, '0');
 const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`;
 ---
 
@@ -43,113 +35,13 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
       <h1 class="hero-name" data-keep-clear data-name-glitch aria-label={site.name}>
         {site.name.split(' ').map((part) => <span class="line" data-glitch-line aria-hidden="true">{part}</span>)}
       </h1>
-      <a class="hero-scroll" href="#menu" data-keep-clear>Scroll ↓</a>
+      <a class="hero-scroll" href="#contact" data-keep-clear>Scroll ↓</a>
     </header>
 
     <main>
-      <nav id="menu" class="menu" aria-label="Sections">
-        <div class="wrap">
-          <p class="menu-intro">{site.tagline}</p>
-          <p class="menu-role">{site.role}</p>
-          <div class="badges" aria-label="Authentication results">
-            <span class="badge">SPF pass</span>
-            <span class="badge">DKIM pass</span>
-            <span class="badge">DMARC pass</span>
-          </div>
-          <ul class="inbox">
-            {menu.map((item, i) => (
-              <li>
-                <a href={`#${item.id}`}>
-                  <span class="num">{pad(i + 1)}</span>
-                  <span class="label">{item.label}</span>
-                  <span class="desc">{item.desc}</span>
-                  <span class="arrow" aria-hidden="true">↓</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="socials">
-            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={`mailto:${site.email}`}>Email</a>
-          </div>
-        </div>
-      </nav>
-
-      <section id="about" class="section">
-        <div class="wrap">
-          <p class="eyebrow">01 · About</p>
-          <h2>Who I am</h2>
-          <div class="about-intro">
-            {about.intro.map((p) => <p>{p}</p>)}
-          </div>
-          <h3 class="sub">What I handle in real time</h3>
-          <ul class="realtime">
-            {about.realtime.map((r) => (
-              <li><h4>{r.title}</h4><p>{r.text}</p></li>
-            ))}
-          </ul>
-          <ul class="tags" aria-label="Tools and skills">
-            {about.stack.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <div class="wrap">
-          <p class="eyebrow">02 · Projects</p>
-          <h2>Things I built</h2>
-          <div class="projects">
-            {projects.map((p) => (
-              <article class="card project">
-                {p.image && <img src={`${base}${p.image}`} alt={p.imageAlt} loading="lazy" width="1600" height="1170" />}
-                <h3>{p.title}</h3>
-                <p>{p.description}</p>
-                <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-                {p.link && <a class="card-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub →</a>}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="case-studies" class="section">
-        <div class="wrap">
-          <p class="eyebrow">03 · Case studies</p>
-          <h2>Real investigations</h2>
-          {caseStudies.length > 0 && <ul class="rows">
-            {caseStudies.map((c) => (
-              <li>
-                <h3>{c.title}</h3>
-                <span class="meta">{c.minutes} min read</span>
-                <p>{c.summary}</p>
-                <ol class="steps">{c.steps.map((s) => <li>{s}</li>)}</ol>
-              </li>
-            ))}
-          </ul>}
-        </div>
-      </section>
-
-
-      <section id="blog" class="section">
-        <div class="wrap">
-          <p class="eyebrow">04 · Blog</p>
-          <h2>Notes &amp; guides</h2>
-          {posts.length > 0 && <ul class="rows">
-            {posts.map((p) => (
-              <li>
-                <h3>{p.title}</h3>
-                <span class="meta">{p.date}</span>
-                <p>{p.tag}</p>
-              </li>
-            ))}
-          </ul>}
-        </div>
-      </section>
-
       <section id="contact" class="section contact">
         <div class="wrap">
-          <p class="eyebrow">05 · Contact</p>
+          <p class="eyebrow">Contact</p>
           <h2>Let's talk email security.</h2>
           <p><a class="mailto" href={`mailto:${site.email}`}>{site.email}</a></p>
           <div class="socials">
@@ -163,11 +55,8 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
     <footer class="footer">
       <div class="wrap">
         <span>© {site.year} {site.name}</span>
-        <span>Built with Astro · hosted on GitHub Pages</span>
       </div>
     </footer>
-
-    <a class="to-menu" href="#menu" aria-label="Back to menu" data-to-menu>↑</a>
 
     <script>
       import { startAsciiField } from '../scripts/ascii-field';
@@ -178,16 +67,6 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
 
       const nameEl = document.querySelector<HTMLElement>('[data-name-glitch]');
       if (nameEl) startNameGlitch(nameEl);
-
-      // Show the "back to menu" button once the visitor scrolls past the menu.
-      const toMenu = document.querySelector<HTMLElement>('[data-to-menu]');
-      const menu = document.getElementById('menu');
-      if (toMenu && menu) {
-        new IntersectionObserver(([entry]) => {
-          const pastMenu = !entry!.isIntersecting && entry!.boundingClientRect.top < 0;
-          toMenu.classList.toggle('show', pastMenu);
-        }).observe(menu);
-      }
     </script>
   </body>
 </html>
