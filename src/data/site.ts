@@ -9,7 +9,7 @@ export const site = {
   email: 'hello@example.com', // TODO: your real contact address
   links: {
     github: 'https://github.com/Aliskyr',
-    linkedin: 'https://www.linkedin.com/', // TODO: your LinkedIn URL
+    linkedin: 'https://www.linkedin.com/in/ali-boulbaze-74a731352/',
   },
 };
 
