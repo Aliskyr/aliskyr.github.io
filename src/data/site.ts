@@ -24,66 +24,49 @@ export const skills = [
 ];
 
 export const about = {
-  paragraphs: [
-    "I'm an email security analyst. Every day I investigate reported emails, dig through headers and logs, and decide what's safe and what's a threat.",
-    'I focus on phishing, business email compromise (BEC), spoofing and malicious attachments, and I build small tools to make triage faster and more consistent.',
+  intro: [
+    'I work on the backend of an email security platform, where everything happens in real time. Mail flows through the filters 24/7, and when something looks wrong, an alarm fires and I respond.',
+    'Most of my day is spent on live mail traffic: IP reputation, sending rates, block lists and mail logs. I decide what gets through, what gets blocked, and why.',
   ],
-  stack: ['Microsoft Defender for O365', 'Proofpoint', 'KQL', 'SIEM', 'Python', 'Sandboxing', 'SPF / DKIM / DMARC', 'Linux & SSH'],
-  stats: [
-    { label: 'Emails triaged', value: '10k+' },   // TODO: your real numbers
-    { label: 'Avg triage time', value: '4 min' },
-    { label: 'Campaigns blocked', value: '120' },
-    { label: 'Certifications', value: '3' },
+  realtime: [
+    {
+      title: 'Relay rate bans',
+      text: 'When an IP or a domain suddenly sends hundreds of emails over its limit, I check whether it is a spam run, a compromised account or a legit bulk send, then keep the ban or adjust the threshold.',
+    },
+    {
+      title: 'Blacklisted relays',
+      text: 'When a sending IP shows up on a blocklist, I check its reputation on sources like Spamhaus and decide whether to clear the alarm or escalate.',
+    },
+    {
+      title: 'RBL management',
+      text: 'I trace why an IP or an IP range is blocked by our RBL, remove false positives, rebuild the list, verify the fix and explain it to the customer.',
+    },
+    {
+      title: 'Mail logs over SSH',
+      text: 'I work on Linux servers over SSH to search mail logs and follow a single message from the moment it arrives to the moment it is delivered or blocked.',
+    },
+    {
+      title: 'Mail bombing & queues',
+      text: 'I handle mail bombing attacks, stuck or duplicated deliveries, and inbound and outbound routing for Microsoft 365 tenants.',
+    },
   ],
+  stack: ['SPF / DKIM / DMARC', 'RBL', 'Spamhaus', 'Linux & SSH', 'vi', 'Mail logs', 'Monitoring & alarms', 'Microsoft 365', 'Python'],
 };
 
 export const projects = [
   {
-    title: 'Header parser',
-    description: 'Python tool that reads raw email headers and flags spoofing, relay anomalies and auth failures.',
-    tags: ['Python', 'SPF', 'DKIM', 'DMARC'],
-    link: '',
-  },
-  {
-    title: 'KQL hunt library',
-    description: 'A set of hunting queries for phishing campaigns, suspicious inbox rules and risky sign-ins.',
-    tags: ['KQL', 'Defender', 'Threat hunting'],
-    link: '',
-  },
-  {
-    title: 'Triage automation',
-    description: 'Enriches user-reported emails with URL, domain and attachment reputation before an analyst opens them.',
-    tags: ['Python', 'IOC', 'Automation'],
-    link: '',
+    title: 'AB Hunter',
+    description: 'Look-alike domain recon. Give it a real domain and it builds every look-alike an attacker could register (typos, swapped letters, Unicode tricks, -login / -secure combos, other TLDs), checks with DNS which ones actually exist, and sorts them so you know what to look at first.',
+    tags: ['Python', 'DNS', 'Typosquatting', 'Homoglyphs', 'Threat hunting'],
+    link: 'https://github.com/Aliskyr/phishing-hunter',
+    image: 'projects/ab-hunter-scan.png',
+    imageAlt: 'AB Hunter terminal output: look-alike domains of google.com sorted into suspect, live, mail, parked and dormant',
   },
 ];
 
-export const caseStudies = [
-  {
-    title: 'Anatomy of a BEC attempt',
-    summary: 'How a look-alike domain and a fake invoice thread nearly redirected a vendor payment.',
-    steps: ['Alert', 'Header analysis', 'IOCs', 'Containment', 'Lessons'],
-    minutes: 8,
-  },
-  {
-    title: 'The QR code phishing wave',
-    summary: 'Tracking a campaign that hid credential-harvesting links inside QR codes to dodge URL scanning.',
-    steps: ['Detection', 'Pivoting', 'Blocking', 'User awareness'],
-    minutes: 5,
-  },
-  {
-    title: 'Fixing a weak DMARC policy',
-    summary: 'Moving a domain from p=none to p=reject without breaking legitimate mail.',
-    steps: ['Audit', 'Alignment', 'Rollout', 'Monitoring'],
-    minutes: 6,
-  },
-];
+export const caseStudies: { title: string; summary: string; steps: string[]; minutes: number }[] = [];
 
-export const posts = [
-  { title: 'Reading email headers like a detective', date: '2026-12-01', tag: 'Guide' },
-  { title: 'SPF, DKIM and DMARC in plain English', date: '2026-11-15', tag: 'Basics' },
-  { title: 'Five red flags I see in every phishing email', date: '2026-10-28', tag: 'Awareness' },
-];
+export const posts: { title: string; date: string; tag: string }[] = [];
 
 // Spot-the-phish game. All samples are fictional.
 export const phishSamples = [

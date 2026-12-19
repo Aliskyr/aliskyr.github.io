@@ -5,14 +5,13 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { site, skills, about, projects, caseStudies, posts, phishSamples } from '../data/site';
+import { site, skills, about, projects, caseStudies, posts } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 const menu = [
   { id: 'about', label: 'About', desc: 'Who I am' },
   { id: 'projects', label: 'Projects', desc: 'Tools I built' },
   { id: 'case-studies', label: 'Case studies', desc: 'Real investigations' },
-  { id: 'phish-game', label: 'Phish game', desc: 'Test yourself' },
   { id: 'blog', label: 'Blog', desc: 'Notes & guides' },
   { id: 'contact', label: 'Contact', desc: 'Say hi' },
 ];
@@ -81,19 +80,18 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
         <div class="wrap">
           <p class="eyebrow">01 · About</p>
           <h2>Who I am</h2>
-          <div class="about-grid">
-            <div>
-              {about.paragraphs.map((p) => <p>{p}</p>)}
-              <ul class="tags" aria-label="Tools and skills">
-                {about.stack.map((t) => <li>{t}</li>)}
-              </ul>
-            </div>
-            <div class="stats">
-              {about.stats.map((s) => (
-                <div class="stat"><span>{s.label}</span><strong>{s.value}</strong></div>
-              ))}
-            </div>
+          <div class="about-intro">
+            {about.intro.map((p) => <p>{p}</p>)}
           </div>
+          <h3 class="sub">What I handle in real time</h3>
+          <ul class="realtime">
+            {about.realtime.map((r) => (
+              <li><h4>{r.title}</h4><p>{r.text}</p></li>
+            ))}
+          </ul>
+          <ul class="tags" aria-label="Tools and skills">
+            {about.stack.map((t) => <li>{t}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -101,13 +99,14 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
         <div class="wrap">
           <p class="eyebrow">02 · Projects</p>
           <h2>Things I built</h2>
-          <div class="cards">
+          <div class="projects">
             {projects.map((p) => (
-              <article class="card">
+              <article class="card project">
+                {p.image && <img src={`${base}${p.image}`} alt={p.imageAlt} loading="lazy" width="1600" height="1170" />}
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
-                {p.link && <a class="card-link" href={p.link} target="_blank" rel="noopener noreferrer">View project →</a>}
+                {p.link && <a class="card-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub →</a>}
               </article>
             ))}
           </div>
@@ -118,8 +117,7 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
         <div class="wrap">
           <p class="eyebrow">03 · Case studies</p>
           <h2>Real investigations</h2>
-          <p class="lead">Anonymized walkthroughs of incidents, from the first alert to the fix.</p>
-          <ul class="rows">
+          {caseStudies.length > 0 && <ul class="rows">
             {caseStudies.map((c) => (
               <li>
                 <h3>{c.title}</h3>
@@ -128,62 +126,30 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
                 <ol class="steps">{c.steps.map((s) => <li>{s}</li>)}</ol>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </section>
 
-      <section id="phish-game" class="section">
-        <div class="wrap">
-          <p class="eyebrow">04 · Phish game</p>
-          <h2>Spot the phish</h2>
-          <p class="lead">Five emails. Decide if each one is legit or phishing. All samples are fictional.</p>
-          <div class="game" data-game data-samples={JSON.stringify(phishSamples)}>
-            <div class="mail" data-card>
-              <div class="mail-head">
-                <div class="from">From: <span data-from></span></div>
-                <div class="subject" data-subject></div>
-              </div>
-              <div class="mail-body" data-body></div>
-              <div class="mail-foot">
-                <div class="choices" data-choices>
-                  <button class="btn" type="button" data-answer="legit">Legit</button>
-                  <button class="btn" type="button" data-answer="phish">Phish</button>
-                </div>
-                <div class="result" data-result hidden aria-live="polite">
-                  <p class="verdict" data-verdict></p>
-                  <p class="why" data-why></p>
-                  <button class="btn btn-primary" type="button" data-next>Next email</button>
-                </div>
-                <div class="info"><span data-progress></span><span data-score></span></div>
-              </div>
-            </div>
-            <div class="game-end" data-end hidden>
-              <p data-final></p>
-              <button class="btn btn-primary" type="button" data-restart>Play again</button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section id="blog" class="section">
         <div class="wrap">
-          <p class="eyebrow">05 · Blog</p>
+          <p class="eyebrow">04 · Blog</p>
           <h2>Notes &amp; guides</h2>
-          <ul class="rows">
+          {posts.length > 0 && <ul class="rows">
             {posts.map((p) => (
               <li>
                 <h3>{p.title}</h3>
                 <span class="meta">{p.date}</span>
-                <p>{p.tag} · coming soon</p>
+                <p>{p.tag}</p>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
       </section>
 
       <section id="contact" class="section contact">
         <div class="wrap">
-          <p class="eyebrow">06 · Contact</p>
+          <p class="eyebrow">05 · Contact</p>
           <h2>Let's talk email security.</h2>
           <p><a class="mailto" href={`mailto:${site.email}`}>{site.email}</a></p>
           <div class="socials">
@@ -205,7 +171,6 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
 
     <script>
       import { startAsciiField } from '../scripts/ascii-field';
-      import { startPhishGame } from '../scripts/phish-game';
       import { startNameGlitch } from '../scripts/name-glitch';
 
       const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -213,9 +178,6 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
 
       const nameEl = document.querySelector<HTMLElement>('[data-name-glitch]');
       if (nameEl) startNameGlitch(nameEl);
-
-      const game = document.querySelector<HTMLElement>('[data-game]');
-      if (game) startPhishGame(game);
 
       // Show the "back to menu" button once the visitor scrolls past the menu.
       const toMenu = document.querySelector<HTMLElement>('[data-to-menu]');
