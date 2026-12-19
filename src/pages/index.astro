@@ -41,8 +41,8 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
   <body>
     <header class="hero" data-hero data-name={site.name} data-skills={JSON.stringify(skills)}>
       <pre class="field" data-field aria-hidden="true"></pre>
-      <h1 class="hero-name" data-keep-clear>
-        {site.name.split(' ').map((part) => <span class="line">{part}</span>)}
+      <h1 class="hero-name" data-keep-clear data-name-glitch aria-label={site.name}>
+        {site.name.split(' ').map((part) => <span class="line" data-glitch-line aria-hidden="true">{part}</span>)}
       </h1>
       <span class="hero-year" data-keep-clear>{site.year}</span>
       <p class="hero-caption" data-keep-clear>
@@ -210,9 +210,13 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
     <script>
       import { startAsciiField } from '../scripts/ascii-field';
       import { startPhishGame } from '../scripts/phish-game';
+      import { startNameGlitch } from '../scripts/name-glitch';
 
       const hero = document.querySelector<HTMLElement>('[data-hero]');
       if (hero) startAsciiField(hero);
+
+      const nameEl = document.querySelector<HTMLElement>('[data-name-glitch]');
+      if (nameEl) startNameGlitch(nameEl);
 
       const game = document.querySelector<HTMLElement>('[data-game]');
       if (game) startPhishGame(game);
