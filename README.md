@@ -1,4 +1,4 @@
-# Ali Boulbaze — portfolio
+# Ali Boulbaze portfolio
 
 Personal portfolio of an email security analyst. Built with [Astro](https://astro.build) and TypeScript, hosted on GitHub Pages.
 
