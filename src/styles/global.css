@@ -59,13 +59,13 @@ a { color: inherit; }
 .hero-name {
   position: absolute; top: clamp(20px, 4vw, 48px); left: clamp(20px, 4vw, 56px);
   margin: 0; font-weight: 400; text-transform: uppercase;
-  font-size: clamp(56px, 11vw, 168px); line-height: 0.9; letter-spacing: -0.03em;
+  font-size: clamp(40px, 7.7vw, 118px); line-height: 0.9; letter-spacing: -0.03em;
 }
 .hero-name .line { display: block; position: relative; }
 .hero-name { cursor: default; user-select: none; }
 
 /* Hacker glitch on hover: green and red copies slice and jump around the name. */
-.hero-name.glitching .line { animation: glitch-shake 0.18s steps(2) infinite; }
+.hero-name.glitching .line { animation: glitch-shake 0.45s steps(2) infinite; }
 .hero-name.glitching .line::before,
 .hero-name.glitching .line::after {
   content: attr(data-text);
@@ -75,12 +75,12 @@ a { color: inherit; }
 .hero-name.glitching .line::before {
   color: var(--green);
   transform: translateX(-4px);
-  animation: glitch-slice-a 0.3s steps(3) infinite;
+  animation: glitch-slice-a 0.8s steps(3) infinite;
 }
 .hero-name.glitching .line::after {
   color: #ff5c7a;
   transform: translateX(4px);
-  animation: glitch-slice-b 0.25s steps(3) infinite;
+  animation: glitch-slice-b 0.7s steps(3) infinite;
 }
 @keyframes glitch-shake {
   0% { transform: translate(0, 0); }

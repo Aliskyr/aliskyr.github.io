@@ -39,15 +39,11 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
-    <header class="hero" data-hero data-name={site.name} data-skills={JSON.stringify(skills)}>
+    <header class="hero" data-hero data-skills={JSON.stringify(skills)}>
       <pre class="field" data-field aria-hidden="true"></pre>
       <h1 class="hero-name" data-keep-clear data-name-glitch aria-label={site.name}>
         {site.name.split(' ').map((part) => <span class="line" data-glitch-line aria-hidden="true">{part}</span>)}
       </h1>
-      <span class="hero-year" data-keep-clear>{site.year}</span>
-      <p class="hero-caption" data-keep-clear>
-        {site.caption}<br />by <strong>{site.name}</strong>
-      </p>
       <a class="hero-scroll" href="#menu" data-keep-clear>Scroll ↓</a>
     </header>
 

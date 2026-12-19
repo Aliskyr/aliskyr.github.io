@@ -1,8 +1,8 @@
 // Hover (or tap) on the big name: letters scramble and the name glitches, then it snaps back.
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@!?/\\<>{}[]=+*';
-const DURATION_MS = 750;
-const FRAME_MS = 40;
+const DURATION_MS = 1600;
+const FRAME_MS = 90;
 
 export function startNameGlitch(nameEl: HTMLElement) {
   const lines = [...nameEl.querySelectorAll<HTMLElement>('[data-glitch-line]')];
