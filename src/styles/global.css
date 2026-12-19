@@ -213,6 +213,10 @@ a { color: inherit; }
 [hidden] { display: none !important; }
 
 /* ---------- Contact ---------- */
+.social-icons { display: flex; justify-content: center; gap: 28px; margin-top: 8px; }
+.social-icons a { color: var(--text); display: inline-flex; transition: color 0.15s, transform 0.15s; }
+.social-icons a:hover { color: var(--green); transform: translateY(-2px); }
+.social-icons svg { width: 30px; height: 30px; fill: currentColor; display: block; }
 .contact { text-align: center; }
 .contact h2 { margin-bottom: 16px; }
 .contact .mailto { font-size: clamp(20px, 3vw, 28px); color: var(--green); text-decoration: none; border-bottom: 1px solid currentColor; }
