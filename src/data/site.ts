@@ -53,14 +53,45 @@ export const about = {
   stack: ['SPF / DKIM / DMARC', 'RBL', 'Spamhaus', 'Linux & SSH', 'vi', 'Mail logs', 'Monitoring & alarms', 'Microsoft 365', 'Python'],
 };
 
-export const projects = [
+// Projects, shown left to right in the Projects section.
+// AB Hunter sits on the right; new projects fill the middle, then the left.
+export type Shot = { src: string; caption: string; width: number; height: number };
+export type Project = {
+  id: string;
+  title: string;
+  tagline: string;
+  status: 'live' | 'soon' | 'empty';
+  tags?: string[];
+  summary?: string[];
+  steps?: { title: string; text: string }[];
+  screenshots?: Shot[];
+  note?: string;
+  link?: string;
+};
+
+export const projects: Project[] = [
+  { id: 'next', title: 'Next project', tagline: 'In the works', status: 'empty' },
+  { id: 'win-to-stay', title: 'Win to Stay', tagline: 'Details coming soon', status: 'soon' },
   {
+    id: 'ab-hunter',
     title: 'AB Hunter',
-    description: 'Look-alike domain recon. Give it a real domain and it builds every look-alike an attacker could register (typos, swapped letters, Unicode tricks, -login / -secure combos, other TLDs), checks with DNS which ones actually exist, and sorts them so you know what to look at first.',
+    tagline: 'Look-alike domain recon',
+    status: 'live',
     tags: ['Python', 'DNS', 'Typosquatting', 'Homoglyphs', 'Threat hunting'],
-    link: 'https://github.com/Aliskyr/phishing-hunter',
-    image: 'projects/ab-hunter-scan.png',
-    imageAlt: 'AB Hunter terminal output: look-alike domains of google.com sorted into suspect, live, mail, parked and dormant',
+    summary: [
+      'Most phishing emails I deal with come from a domain that almost looks right: a typo, an extra "-login", or a Cyrillic letter you can\'t even see.',
+      'AB Hunter takes a real domain, builds every look-alike an attacker could register, checks with DNS which ones actually exist, and sorts them so I know what to look at first.',
+    ],
+    steps: [
+      { title: 'Generate', text: 'Builds the look-alikes offline: typos, swapped letters, Unicode tricks, -login / -secure combos, other TLDs.' },
+      { title: 'Check', text: 'Asks public DNS resolvers (1.1.1.1, 8.8.8.8, 9.9.9.9) which ones exist, 100 at a time.' },
+      { title: 'Triage', text: 'Tags each hit (SUSPECT, LIVE, MAIL, PARKED, DORMANT) so the riskiest ones come first.' },
+    ],
+    screenshots: [
+      // TODO: replace with the desjardins.com scan captures
+      { src: 'projects/ab-hunter-scan.png', caption: 'Example scan: google.com, 129 look-alikes generated, 13 to investigate.', width: 1600, height: 1169 },
+    ],
+    note: 'Defensive use only. AB Hunter only reads public DNS data. A SUSPECT tag means a domain exists and is set up for web and email, not that it is phishing.',
   },
 ];
 

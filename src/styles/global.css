@@ -212,6 +212,58 @@ a { color: inherit; }
 .game-end p { font-size: 20px; margin: 0 0 16px; }
 [hidden] { display: none !important; }
 
+/* ---------- Project slots ---------- */
+.project-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-card {
+  width: 100%; height: 100%; text-align: left; font: inherit; color: inherit;
+  display: flex; flex-direction: column; gap: 4px;
+  background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+}
+.project-card img, .project-thumb {
+  width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left;
+  border-radius: 8px; border: 1px solid var(--line); margin-bottom: 10px; display: block;
+}
+.project-thumb { background: var(--bg-raised); }
+.project-title { font-size: 18px; font-weight: 500; }
+.project-tagline { font-size: 14px; color: var(--text-dim); }
+.project-open { margin-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--green); }
+button.project-card { cursor: pointer; transition: border-color 0.15s, transform 0.15s, background 0.15s; }
+button.project-card:hover { border-color: var(--green); background: var(--bg-raised); transform: translateY(-2px); }
+.is-soon .project-card { border-style: dashed; }
+.is-soon .project-open { color: var(--text-dim); }
+.is-empty .project-card { border-style: dashed; opacity: 0.45; }
+
+/* ---------- Project dialog ---------- */
+body.no-scroll { overflow: hidden; }
+.project-dialog {
+  width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: 16px;
+}
+.project-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+.dialog-panel { padding: clamp(20px, 4vw, 36px); }
+.dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.dialog-head h3 { margin: 0; font-size: clamp(28px, 4vw, 40px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
+.dialog-close {
+  font: inherit; font-size: 16px; color: var(--text); background: transparent; cursor: pointer;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); flex: none;
+}
+.dialog-close:hover { border-color: var(--text-dim); background: var(--bg-raised); }
+.dialog-text { color: var(--text-dim); max-width: 720px; margin: 0 0 12px; }
+.dialog-steps { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dialog-steps li { background: var(--bg-raised); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.dialog-steps .step-num { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.dialog-steps strong { font-weight: 500; }
+.dialog-steps span:last-child { color: var(--text-dim); font-size: 14px; }
+.dialog-shot { margin: 0 0 20px; }
+.dialog-shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+.dialog-shot figcaption { font-size: 13px; color: var(--text-dim); margin-top: 8px; }
+.dialog-note { font-size: 13px; color: var(--text-dim); border-left: 2px solid var(--green); padding-left: 12px; margin: 20px 0 0; }
+
+@media (max-width: 760px) {
+  .project-grid { display: flex; flex-direction: column-reverse; }
+  .dialog-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Contact ---------- */
 .social-icons { display: flex; justify-content: center; gap: 28px; margin-top: 8px; }
 .social-icons a { color: var(--text); display: inline-flex; transition: color 0.15s, transform 0.15s; }

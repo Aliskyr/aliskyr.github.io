@@ -5,7 +5,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-import { site, skills } from '../data/site';
+import { site, skills, projects } from '../data/site';
 
 const base = import.meta.env.BASE_URL;
 const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`;
@@ -35,10 +35,71 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
       <h1 class="hero-name" data-keep-clear data-name-glitch aria-label={site.name}>
         {site.name.split(' ').map((part) => <span class="line" data-glitch-line aria-hidden="true">{part}</span>)}
       </h1>
-      <a class="hero-scroll" href="#contact" data-keep-clear>Scroll ↓</a>
+      <a class="hero-scroll" href="#projects" data-keep-clear>Scroll ↓</a>
     </header>
 
     <main>
+      <section id="projects" class="section">
+        <div class="wrap">
+          <p class="eyebrow">Projects</p>
+          <h2>Things I built</h2>
+          <ul class="project-grid">
+            {projects.map((p) => (
+              <li class={`project-slot is-${p.status}`}>
+                {p.status === 'live' ? (
+                  <button class="project-card" type="button" data-open-project={p.id} aria-haspopup="dialog">
+                    {p.screenshots?.[0] && (
+                      <img src={`${base}${p.screenshots[0].src}`} alt="" loading="lazy" width={p.screenshots[0].width} height={p.screenshots[0].height} />
+                    )}
+                    <span class="project-title">{p.title}</span>
+                    <span class="project-tagline">{p.tagline}</span>
+                    <span class="project-open">View details →</span>
+                  </button>
+                ) : (
+                  <div class="project-card" aria-disabled="true">
+                    <span class="project-thumb" aria-hidden="true"></span>
+                    <span class="project-title">{p.title}</span>
+                    <span class="project-tagline">{p.tagline}</span>
+                    {p.status === 'soon' && <span class="project-open">Coming soon</span>}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {projects.filter((p) => p.status === 'live').map((p) => (
+        <dialog id={`project-${p.id}`} class="project-dialog" aria-labelledby={`project-${p.id}-title`}>
+          <div class="dialog-panel">
+            <header class="dialog-head">
+              <div>
+                <p class="eyebrow">{p.tagline}</p>
+                <h3 id={`project-${p.id}-title`}>{p.title}</h3>
+              </div>
+              <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
+            </header>
+            {p.summary?.map((t) => <p class="dialog-text">{t}</p>)}
+            {p.steps && (
+              <ol class="dialog-steps">
+                {p.steps.map((st, i) => (
+                  <li><span class="step-num">{String(i + 1).padStart(2, '0')}</span><strong>{st.title}</strong><span>{st.text}</span></li>
+                ))}
+              </ol>
+            )}
+            {p.screenshots?.map((sh) => (
+              <figure class="dialog-shot">
+                <img src={`${base}${sh.src}`} alt={sh.caption} loading="lazy" width={sh.width} height={sh.height} />
+                <figcaption>{sh.caption}</figcaption>
+              </figure>
+            ))}
+            {p.tags && <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>}
+            {p.note && <p class="dialog-note">{p.note}</p>}
+            {p.link && <a class="card-link" href={p.link} target="_blank" rel="noopener noreferrer">View on GitHub →</a>}
+          </div>
+        </dialog>
+      ))}
+
       <section id="contact" class="section contact">
         <div class="wrap">
           <p class="eyebrow">Contact</p>
@@ -63,12 +124,15 @@ const description = `${site.name}, ${site.role.toLowerCase()}. ${site.caption}.`
     <script>
       import { startAsciiField } from '../scripts/ascii-field';
       import { startNameGlitch } from '../scripts/name-glitch';
+      import { startProjectDialogs } from '../scripts/project-dialog';
 
       const hero = document.querySelector<HTMLElement>('[data-hero]');
       if (hero) startAsciiField(hero);
 
       const nameEl = document.querySelector<HTMLElement>('[data-name-glitch]');
       if (nameEl) startNameGlitch(nameEl);
+
+      startProjectDialogs();
     </script>
   </body>
 </html>
